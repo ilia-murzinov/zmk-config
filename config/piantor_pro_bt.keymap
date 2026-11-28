@@ -66,70 +66,6 @@
             hold-trigger-on-release;
         };
 
-        eq_td: eq_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "EQ_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp EQUAL>, <&eq>;
-        };
-
-        minus_td: minus_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "MINUS_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&mt LEFT_SHIFT MINUS>, <&minus>;
-        };
-
-        plus_td: plus_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "PLUS_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp PLUS>, <&plus>;
-        };
-
-        div_td: div_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "DIV_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp SLASH>, <&div>;
-        };
-
-        mult_td: mult_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "MULT_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp ASTRK>, <&mult>;
-        };
-
-        paren_td: paren_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "PAREN_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp LEFT_PARENTHESIS>, <&paren>;
-        };
-
-        bracket_td: bracket_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "BRACKET_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp LEFT_BRACKET>, <&brackets>;
-        };
-
-        curly_td: curly_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "CURLY_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp LEFT_BRACE>, <&curly_braces>;
-        };
-
         apos_quote: apos_quote {
             compatible = "zmk,behavior-mod-morph";
             label = "APOS_QUOTE";
@@ -147,37 +83,6 @@
             bindings = <&apos_single>, <&apos_pair>, <&quote_pair>;
         };
 
-        grave_td: grave_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "GRAVE_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp GRAVE>, <&backtick_pair>, <&triple_grave>;
-        };
-
-        pipe_td: pipe_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "PIPE_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp PIPE>, <&pipe>, <&double_or>;
-        };
-
-        amp_td: amp_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "AMP_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp AMPS>, <&amp>, <&and>;
-        };
-
-        tilde_td: tilde_td {
-            compatible = "zmk,behavior-tap-dance";
-            label = "TILDE_TD";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp TILDE>, <&tilde_slash>, <&tilde_slash_dot>;
-        };
     };
 };
 
@@ -313,62 +218,6 @@
             label = "LAST_NAME";
         };
 
-        eq: eq {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp EQUAL &kp SPACE>;
-            label = "EQ";
-        };
-
-        mult: mult {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp STAR &kp SPACE>;
-            label = "MULT";
-        };
-
-        div: div {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp FSLH &kp SPACE>;
-            label = "DIV";
-        };
-
-        minus: minus {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp MINUS &kp SPACE>;
-            label = "MINUS";
-        };
-
-        plus: plus {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp PLUS &kp SPACE>;
-            label = "PLUS";
-        };
-
-        paren: paren {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LPAR &kp RPAR &kp LEFT>;
-            label = "PAREN";
-        };
-
-        brackets: brackets {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LBKT &kp RBKT &kp LEFT>;
-            label = "BRACKETS";
-        };
-
-        curly_braces: curly_braces {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LBRC &kp RBRC &kp LEFT>;
-            label = "CURLY_BRACES";
-        };
-
         apos_single: apos_single {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -390,61 +239,6 @@
             label = "QUOTE_PAIR";
         };
 
-        backtick_pair: backtick_pair {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp GRAVE &kp GRAVE &kp LEFT>;
-            label = "BACKTICK_PAIR";
-        };
-
-        triple_grave: triple_grave {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp GRAVE &kp GRAVE &kp GRAVE &kp LS(RET) &kp LS(RET) &kp GRAVE &kp GRAVE &kp GRAVE &kp UP_ARROW>;
-            label = "TRIPLE_GRAVE";
-        };
-
-        pipe: pipe {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp PIPE &kp SPACE>;
-            label = "PIPE";
-        };
-
-        and: and {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp A &kp N &kp D &kp SPACE>;
-            label = "AND";
-        };
-
-        amp: amp {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp AMPS &kp AMPS &kp SPACE>;
-            label = "AMP";
-        };
-
-        tilde_slash: tilde_slash {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp TILDE &kp FSLH>;
-            label = "TILDE_SLASH";
-        };
-
-        tilde_slash_dot: tilde_slash_dot {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp TILDE &kp FSLH &kp DOT>;
-            label = "TILDE_SLASH_DOT";
-        };
-
-        double_or: double_or {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE &kp PIPE &kp PIPE &kp SPACE>;
-            label = "DOUBLE_OR";
-        };
     };
 
     keymap {
