@@ -197,13 +197,6 @@
             label = "PERSONAL_EMAIL";
         };
 
-        thinking_face: thinking_face {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp COLON &kp T &kp H &kp I &kp N &kp K &kp I &kp N &kp G &kp UNDER &kp F &kp A &kp C &kp E &kp COLON>;
-            label = "THINKING_FACE";
-        };
-
         name: name {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
