@@ -94,6 +94,12 @@
             timeout-ms = <100>;
         };
 
+        backspace {
+            bindings = <&kp BSPC>;
+            key-positions = <21 22>;
+            timeout-ms = <100>;
+        };
+
         // Both Spaces: Vial combo LT4+LT3 → MO(8) (QMK layer 8 = ZMK sym_add)
         both_spaces_num {
             bindings = <&mo 8>;
