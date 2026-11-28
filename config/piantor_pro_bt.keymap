@@ -127,12 +127,6 @@
             layers = <0 2>;
         };
 
-        backspace {
-            bindings = <&kp BSPC>;
-            key-positions = <21 22>;
-            timeout-ms = <100>;
-        };
-
         l_word {
             bindings = <&kp LA(LEFT)>;
             key-positions = <20 19>;
