@@ -1,0 +1,3 @@
+description: QMK accelerated mouse keys with Vial settings
+compatible: "ilia,qmk-mouse"
+include: one_param.yaml

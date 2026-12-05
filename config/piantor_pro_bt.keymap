@@ -1,25 +1,18 @@
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 1800
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 25
-
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/backlight.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
-&mmv {
-    time-to-max-speed-ms = <500>;
-    acceleration-exponent = <1>;
-};
-
-&msc {
-    time-to-max-speed-ms = <0>;
-    acceleration-exponent = <1>;
-};
-
 &mt {
     flavor = "tap-preferred";
-    tapping-term-ms = <200>;
+    tapping-term-ms = <300>;
+};
+
+&lt {
+    flavor = "balanced";
+    tapping-term-ms = <300>;
+    quick-tap-ms = <0>;
 };
 
 / {
@@ -28,16 +21,32 @@
 
 / {
     behaviors {
+        vial_quote_single: vial_quote_single {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <300>;
+            bindings = <&none>, <&kp SQT>;
+        };
+
+        vial_quote_double: vial_quote_double {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <300>;
+            bindings = <&vial_macro_3>, <&vial_macro_2>;
+        };
+
         hml: home_row_mod_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            require-prior-idle-ms = <150>;
-            tapping-term-ms = <280>;
-            quick-tap-ms = <175>;
+            require-prior-idle-ms = <0>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <0>;
             bindings = <&kp>, <&kp>;
 
-            hold-trigger-key-positions = <6 18 30 19 7 8 20 32 31 9 21 33 10 22 34>;
+            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 36 37 38 39 40 41>;
             hold-trigger-on-release;
         };
 
@@ -45,12 +54,12 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            require-prior-idle-ms = <150>;
-            tapping-term-ms = <280>;
-            quick-tap-ms = <175>;
+            require-prior-idle-ms = <0>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <0>;
             bindings = <&kp>, <&kp>;
 
-            hold-trigger-key-positions = <0 1 2 3 4 5 13 14 15 16 17 25 26 27 28 29>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41>;
             hold-trigger-on-release;
         };
 
@@ -68,7 +77,7 @@
             label = "APOS_TD";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&apos_single>, <&apos_pair>, <&quote_pair>;
+            bindings = <&vial_quote_single 0 0>, <&vial_quote_double 0 0>;
         };
 
     };
@@ -78,106 +87,128 @@
     combos {
         compatible = "zmk,combos";
 
-        left_esc {
+        vial_combo_0_0 {
             bindings = <&kp ESCAPE>;
             key-positions = <1 2>;
+            layers = <0 1>;
+            timeout-ms = <100>;
         };
 
-        tab {
+        vial_combo_1_0 {
             bindings = <&kp TAB>;
             key-positions = <25 26>;
+            layers = <0>;
+            timeout-ms = <100>;
         };
 
-        enter {
+        vial_combo_2_0 {
             bindings = <&kp RET>;
             key-positions = <19 20 21>;
+            layers = <0 1>;
             timeout-ms = <100>;
         };
 
-        backspace {
-            bindings = <&kp BSPC>;
-            key-positions = <21 22>;
-            timeout-ms = <100>;
-        };
-
-        // Both Spaces: Vial combo LT4+LT3 → MO(8) (QMK layer 8 = ZMK sym_add)
-        both_spaces_num {
+        vial_combo_3_0 {
             bindings = <&mo 8>;
             key-positions = <38 39>;
-            timeout-ms = <300>;
-            layers = <0 2>;
+            layers = <0 1>;
+            timeout-ms = <100>;
         };
 
-        caps_word {
+        vial_combo_6_0 {
             bindings = <&caps_word>;
-            key-positions = <40 37>;
+            key-positions = <37 40>;
+            layers = <0 1>;
             timeout-ms = <100>;
         };
 
-        mouse_layer {
+        vial_combo_7_0 {
             bindings = <&mo 5>;
-            key-positions = <15 16 14>;
-            slow-release;
-            layers = <0 2>;
-        };
-
-        l_word {
-            bindings = <&kp LA(LEFT)>;
-            key-positions = <20 19>;
+            key-positions = <14 15 16>;
+            layers = <0>;
             timeout-ms = <100>;
-            layers = <2>;
         };
 
-        r_word {
+        vial_combo_8_0 {
+            bindings = <&kp BSPC>;
+            key-positions = <21 22>;
+            layers = <0 1>;
+            timeout-ms = <100>;
+        };
+
+        vial_combo_9_0 {
+            bindings = <&kp LA(LEFT)>;
+            key-positions = <19 20>;
+            layers = <2>;
+            timeout-ms = <100>;
+        };
+
+        vial_combo_10_0 {
             bindings = <&kp LA(RIGHT)>;
             key-positions = <20 21>;
             layers = <2>;
+            timeout-ms = <100>;
         };
 
-        del_word {
-            bindings = <&kp LA(BACKSPACE)>;
-            key-positions = <39 19 20>;
-            layers = <0 2>;
-        };
-
-        del_word_fw {
-            bindings = <&kp LA(DELETE)>;
-            key-positions = <20 21 39>;
-            layers = <0 2>;
-        };
-
-        bt_clear {
-            bindings = <&bt BT_CLR>;
-            key-positions = <38 24>;
-            layers = <6>;
-        };
-
-        bt_0 {
-            bindings = <&bt BT_SEL 0>;
-            key-positions = <38 25>;
-            layers = <6>;
-        };
-
-        bt_1 {
-            bindings = <&bt BT_SEL 1>;
-            key-positions = <38 13>;
-            layers = <6>;
-        };
-
-        bt_2 {
-            bindings = <&bt BT_SEL 2>;
-            key-positions = <38 1>;
-            layers = <6>;
-        };
-
-        reset {
-            bindings = <&sys_reset>;
-            key-positions = <38 1 13 25>;
-            layers = <6>;
-        };
     };
 
     macros {
+        vial_macro_0: vial_macro_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp LPAR &kp RPAR &kp LEFT>;
+        };
+
+        vial_macro_1: vial_macro_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp GRAVE &kp GRAVE &kp LEFT>;
+        };
+
+        vial_macro_2: vial_macro_2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp SQT &kp SQT &kp LEFT>;
+        };
+
+        vial_macro_3: vial_macro_3 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
+        };
+
+        vial_macro_4: vial_macro_4 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp LS(I) &kp L &kp I &kp A>;
+        };
+
+        vial_macro_5: vial_macro_5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp LS(M) &kp U &kp R &kp Z &kp I &kp N &kp O &kp V>;
+        };
+
+        vial_macro_6: vial_macro_6 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp M &kp U &kp R &kp Z &kp N4 &kp N2 &kp AT &kp G &kp M &kp A &kp I &kp L &kp DOT &kp C &kp O &kp M>;
+        };
+
         personal_email: personal_email {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -227,60 +258,98 @@
 
         base {
             bindings = <
-&none &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp P &none &none &hml LEFT_SHIFT A &hml LCTRL S &hml LEFT_ALT D &hml LEFT_GUI F &kp G &kp H &hmr LEFT_GUI J &hmr RIGHT_ALT K &hmr RCTRL L &hmr RIGHT_SHIFT SEMI &none &none &kp Z &kp X &kp C &kp V &kp B &kp N &kp M &kp COMMA &kp DOT &apos_quote &none &mo 7 &mo 2 &lt 4 SLASH &lt 3 SPACE &mo 1 &mo 6
+                &none  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp C_PLAY_PAUSE
+                &none  &hml LEFT_SHIFT A  &hml LCTRL S  &hml LEFT_ALT D  &hml LEFT_GUI F  &kp G  &kp H  &hmr RIGHT_GUI J  &hmr RIGHT_ALT K  &hmr RCTRL L  &hmr RIGHT_SHIFT SEMI  &kp C_PLAY_PAUSE
+                &none  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &apos_td  &none
+                &mo 7  &mo 2  &lt 4 SPACE  &lt 3 SPACE  &mo 1  &mo 6
             >;
         };
 
         rus {
             bindings = <
-&none &trans &trans &trans &trans &kp LS(N7) &trans &trans &trans &trans &trans &none &none &kp LS(N2) &kp LS(N6) &trans &trans &trans &trans &trans &trans &trans &kp BSPC &none &none &kp RIGHT_BRACKET &kp LEFT_BRACKET &kp LS(SLASH) &kp SLASH &trans &trans &trans &trans &trans &trans &none &trans &trans &trans &trans &trans &trans
+                &trans  &trans  &trans  &trans  &trans  &kp LS(N7)  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &kp LS(N2)  &kp LS(N6)  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &none  &kp RIGHT_BRACKET  &kp LEFT_BRACKET  &kp LS(SLASH)  &kp SLASH  &trans  &trans  &trans  &trans  &trans  &trans  &none
+                &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         nav {
             bindings = <
-&none &kp LG(N1) &kp LG(N2) &kp LG(N3) &kp LG(N4) &kp LG(N5) &none &kp PAGE_DOWN &kp PAGE_UP &none &none &none &none &kp LEFT_SHIFT &kp LC(UP) &kp LC(LEFT) &kp LC(RIGHT) &none &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp BSPC &none &none &none &none &kp LG(LS(LEFT_BRACKET)) &kp LG(LS(RIGHT_BRACKET)) &none &none &kp LG(LEFT_BRACKET) &kp LG(RIGHT_BRACKET) &none &none &none &none &none &none &kp LG(SPACE) &none &none
+                &none  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &kp LG(N4)  &kp LG(N5)  &none  &kp PAGE_DOWN  &kp PAGE_UP  &none  &none  &none
+                &none  &kp LEFT_SHIFT  &kp LC(UP)  &kp LC(LEFT)  &kp LC(RIGHT)  &none  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp BSPC  &none
+                &none  &none  &none  &kp LS(LG(LEFT_BRACKET))  &kp LS(LG(RIGHT_BRACKET))  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &kp LG(SPACE)  &none  &none
             >;
         };
 
         sym {
             bindings = <
-&none &kp GRAVE &kp TILDE &kp BACKSLASH &kp PIPE &kp QUESTION &none &none &none &none &none &none &none &kp MINUS &kp PLUS &kp SLASH &kp ASTRK &kp EQUAL &none &kp LEFT_BRACKET &kp RIGHT_BRACKET &none &kp BSPC &none &none &kp UNDER &none &none &none &none &none &none &none &none &none &none &none &none &mo 8 &none &none &none
+                &none  &kp GRAVE  &kp TILDE  &kp BACKSLASH  &kp PIPE  &kp QUESTION  &none  &none  &none  &none  &none  &none
+                &none  &kp MINUS  &kp PLUS  &kp SLASH  &kp ASTRK  &kp EQUAL  &none  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &none  &none  &none
+                &none  &kp UNDER  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &mo 8  &none  &none  &none
             >;
         };
 
-        // QMK/Vial layer 4: LT4 hold lands here (slash + MO(8)), not full num.
         lt4_stub {
             bindings = <
-&none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &kp BSPC &none &none &none &none &none &none &none &none &none &none &none &kp SLASH &none &trans &trans &trans &trans &trans &mo 8
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &kp SLASH  &none
+                &none  &none  &none  &mo 8  &none  &none
             >;
         };
 
         mouse {
             bindings = <
-&none &none &none &none &none &none &msc SCRL_RIGHT &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &none &none &none &kp LEFT_SHIFT &none &none &none &none &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP &mmv MOVE_RIGHT &kp BSPC &none &none &none &none &none &none &none &none &kp LG(LS(LEFT_BRACKET)) &kp LG(LS(RIGHT_BRACKET)) &none &none &none &trans &trans &kp LEFT_GUI &mkp MB1 &mkp MB2 &none
+                &none  &none  &none  &none  &none  &none  &qmk_mouse 5  &qmk_mouse 6  &qmk_mouse 7  &qmk_mouse 4  &none  &none
+                &none  &kp LEFT_SHIFT  &none  &none  &none  &none  &qmk_mouse 0  &qmk_mouse 3  &qmk_mouse 2  &qmk_mouse 1  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &kp LS(LG(LEFT_BRACKET))  &kp LS(LG(RIGHT_BRACKET))  &none  &none  &none
+                &trans  &trans  &kp LEFT_GUI  &qmk_mouse 8  &qmk_mouse 9  &none
             >;
         };
 
-        // ZMK-only: keep &bootloader and &bt BT_SEL* (and &bl BL_OFF) — not in Vial.
         media {
             bindings = <
-&none &bootloader &none &kp LG(LS(N3)) &kp LG(LS(N4)) &none &bl BL_OFF &kp C_BRIGHTNESS_DEC &kp C_BRIGHTNESS_INC &none &bootloader &none &none &kp LG(LA(LC(LEFT))) &kp LG(LA(LC(F))) &kp LG(LC(F)) &kp LG(LA(LC(RIGHT))) &none &kp C_PLAY_PAUSE &kp C_VOL_DN &kp C_VOLUME_UP &kp K_MUTE &kp BSPC &none &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none &none &none &none &none &none &none &none &none &none &none &none
+                &none  &none  &none  &kp LS(LG(N3))  &kp LS(LG(N4))  &none  &none  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &none  &none  &none
+                &none  &kp LC(LA(LG(LEFT)))  &kp LC(LA(LG(F)))  &kp LC(LG(F))  &kp LC(LA(LG(RIGHT)))  &none  &kp C_PLAY_PAUSE  &kp C_VOL_DN  &kp C_VOLUME_UP  &kp K_MUTE  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none
             >;
         };
 
         macros {
             bindings = <
-&none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &personal_email &last_name &name &kp BSPC &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &vial_macro_6  &vial_macro_5  &vial_macro_4  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none
             >;
         };
 
-        // QMK/Vial layer 8 (MO(8)): full num / sym_add.
         sym_add {
             bindings = <
-&none &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &none &none &kp EXCL &kp AT &kp HASH &kp DOLLAR &kp PERCENT &kp CARET &kp AMPS &kp ASTRK &kp LPAR &kp RPAR &none &none &none &none &none &kp LEFT_BRACKET &kp LEFT_BRACE &kp RIGHT_BRACE &kp RIGHT_BRACKET &kp COMMA &kp DOT &none &none &trans &trans &trans &trans &trans &trans
+                &none  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &none
+                &none  &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR  &none
+                &none  &kp LESS_THAN  &kp LEFT_BRACKET  &kp LEFT_BRACE  &none  &none  &none  &none  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp GREATER_THAN  &none
+                &none  &none  &none  &none  &none  &none
             >;
         };
 
+    };
+};
+
+/ {
+    behaviors {
+        qmk_mouse: qmk_mouse {
+            compatible = "ilia,qmk-mouse";
+            #binding-cells = <1>;
+            display-name = "QMK mouse";
+        };
+    };
+    qmk_mouse_listener {
+        compatible = "zmk,input-listener";
+        device = <&qmk_mouse>;
     };
 };
