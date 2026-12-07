@@ -1,0 +1,11 @@
+boards:
+  - name: piantor_pro_bt_left
+    full_name: Piantor Pro BT Left
+    vendor: keebart
+    socs:
+      - name: nrf52840
+  - name: piantor_pro_bt_right
+    full_name: Piantor Pro BT Right
+    vendor: keebart
+    socs:
+      - name: nrf52840
