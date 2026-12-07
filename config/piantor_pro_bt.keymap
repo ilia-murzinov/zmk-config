@@ -1,8 +1,6 @@
 #include <behaviors.dtsi>
-#include <dt-bindings/zmk/backlight.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/pointing.h>
 
 &mt {
     flavor = "tap-preferred";
@@ -79,7 +77,6 @@
             tapping-term-ms = <300>;
             bindings = <&vial_quote_single 0 SQT>, <&vial_quote_double 0 0>;
         };
-
     };
 };
 
@@ -150,6 +147,11 @@
             timeout-ms = <100>;
         };
 
+        bt_reset {
+            bindings = <&bt BT_CLR_ALL>;
+            key-positions = <29 25>;
+            layers = <6>;
+        };
     };
 
     macros {
@@ -250,7 +252,6 @@
             bindings = <&kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
             label = "QUOTE_PAIR";
         };
-
     };
 
     keymap {
@@ -258,85 +259,57 @@
 
         base {
             bindings = <
-                &none  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp C_PLAY_PAUSE
-                &none  &hml LEFT_SHIFT A  &hml LCTRL S  &hml LEFT_ALT D  &hml LEFT_GUI F  &kp G  &kp H  &hmr RIGHT_GUI J  &hmr RIGHT_ALT K  &hmr RCTRL L  &hmr RIGHT_SHIFT SEMI  &kp C_PLAY_PAUSE
-                &none  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &apos_td  &none
-                &mo 7  &mo 2  &lt 4 SPACE  &lt 3 SPACE  &mo 1  &mo 6
+&none  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp C_PLAY_PAUSE  &none  &hml LEFT_SHIFT A  &hml LCTRL S  &hml LEFT_ALT D  &hml LEFT_GUI F  &kp G  &kp H  &hmr RIGHT_GUI J  &hmr RIGHT_ALT K  &hmr RCTRL L  &hmr RIGHT_SHIFT SEMI  &kp C_PLAY_PAUSE  &none  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &apos_td  &none  &mo 7  &mo 2  &lt 4 SPACE  &lt 3 SPACE  &mo 1  &mo 6
             >;
         };
 
         rus {
             bindings = <
-                &trans  &trans  &trans  &trans  &trans  &kp LS(N7)  &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &kp LS(N2)  &kp LS(N6)  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &none  &kp RIGHT_BRACKET  &kp LEFT_BRACKET  &kp LS(SLASH)  &kp SLASH  &trans  &trans  &trans  &trans  &trans  &trans  &none
-                &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &kp LS(N7)  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LS(N2)  &kp LS(N6)  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none  &kp RIGHT_BRACKET  &kp LEFT_BRACKET  &kp LS(SLASH)  &kp SLASH  &trans  &trans  &trans  &trans  &trans  &trans  &none  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
         nav {
             bindings = <
-                &none  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &kp LG(N4)  &kp LG(N5)  &none  &kp PAGE_DOWN  &kp PAGE_UP  &none  &none  &none
-                &none  &kp LEFT_SHIFT  &kp LC(UP)  &kp LC(LEFT)  &kp LC(RIGHT)  &none  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp BSPC  &none
-                &none  &none  &none  &kp LS(LG(LEFT_BRACKET))  &kp LS(LG(RIGHT_BRACKET))  &none  &none  &none  &none  &none  &none  &none
-                &none  &none  &none  &kp LG(SPACE)  &none  &none
+&none  &kp LG(N1)  &kp LG(N2)  &kp LG(N3)  &kp LG(N4)  &kp LG(N5)  &none  &kp PAGE_DOWN  &kp PAGE_UP  &none  &none  &none  &none  &kp LEFT_SHIFT  &kp LC(UP)  &kp LC(LEFT)  &kp LC(RIGHT)  &none  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp BSPC  &none  &none  &none  &none  &kp LS(LG(LEFT_BRACKET))  &kp LS(LG(RIGHT_BRACKET))  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &kp LG(SPACE)  &none  &none
             >;
         };
 
         sym {
             bindings = <
-                &none  &kp GRAVE  &kp TILDE  &kp BACKSLASH  &kp PIPE  &kp QUESTION  &none  &none  &none  &none  &none  &none
-                &none  &kp MINUS  &kp PLUS  &kp SLASH  &kp ASTRK  &kp EQUAL  &none  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &none  &none  &none
-                &none  &kp UNDER  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-                &none  &none  &mo 8  &none  &none  &none
+&none  &kp GRAVE  &kp TILDE  &kp BACKSLASH  &kp PIPE  &kp QUESTION  &none  &none  &none  &none  &none  &none  &none  &kp MINUS  &kp PLUS  &kp SLASH  &kp ASTRK  &kp EQUAL  &none  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &none  &none  &none  &none  &kp UNDER  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &mo 8  &none  &none  &none
             >;
         };
 
         lt4_stub {
             bindings = <
-                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &kp SLASH  &none
-                &none  &none  &none  &mo 8  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &kp SLASH  &none  &none  &none  &none  &mo 8  &none  &none
             >;
         };
 
         mouse {
             bindings = <
-                &none  &none  &none  &none  &none  &none  &qmk_mouse 5  &qmk_mouse 6  &qmk_mouse 7  &qmk_mouse 4  &none  &none
-                &none  &kp LEFT_SHIFT  &none  &none  &none  &none  &qmk_mouse 0  &qmk_mouse 3  &qmk_mouse 2  &qmk_mouse 1  &none  &none
-                &none  &none  &none  &none  &none  &none  &none  &kp LS(LG(LEFT_BRACKET))  &kp LS(LG(RIGHT_BRACKET))  &none  &none  &none
-                &trans  &trans  &kp LEFT_GUI  &qmk_mouse 8  &qmk_mouse 9  &none
+&none  &none  &none  &none  &none  &none  &qmk_mouse 5  &qmk_mouse 6  &qmk_mouse 7  &qmk_mouse 4  &none  &none  &none  &kp LEFT_SHIFT  &none  &none  &none  &none  &qmk_mouse 0  &qmk_mouse 3  &qmk_mouse 2  &qmk_mouse 1  &none  &none  &none  &none  &none  &none  &none  &none  &none  &kp LS(LG(LEFT_BRACKET))  &kp LS(LG(RIGHT_BRACKET))  &none  &none  &none  &trans  &trans  &kp LEFT_GUI  &qmk_mouse 8  &qmk_mouse 9  &none
             >;
         };
 
         media {
             bindings = <
-                &none  &none  &none  &kp LS(LG(N3))  &kp LS(LG(N4))  &none  &none  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &none  &none  &none
-                &none  &kp LC(LA(LG(LEFT)))  &kp LC(LA(LG(F)))  &kp LC(LG(F))  &kp LC(LA(LG(RIGHT)))  &none  &kp C_PLAY_PAUSE  &kp C_VOL_DN  &kp C_VOLUME_UP  &kp K_MUTE  &none  &none
-                &none  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none  &none  &none  &none  &bt BT_CLR  &none
-                &none  &none  &none  &none  &none  &none
+&none  &none  &none  &kp LS(LG(N3))  &kp LS(LG(N4))  &none  &none  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &none  &none  &none  &none  &kp LC(LA(LG(LEFT)))  &kp LC(LA(LG(F)))  &kp LC(LG(F))  &kp LC(LA(LG(RIGHT)))  &none  &kp C_PLAY_PAUSE  &kp C_VOL_DN  &kp C_VOLUME_UP  &kp K_MUTE  &none  &none  &none  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &none  &none  &none  &none  &bt BT_CLR  &none  &none  &none  &none  &none  &none  &none
             >;
         };
 
         macros {
             bindings = <
-                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-                &none  &none  &none  &none  &none  &none  &none  &vial_macro_6  &vial_macro_5  &vial_macro_4  &none  &none
-                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-                &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &vial_macro_6  &vial_macro_5  &vial_macro_4  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
             >;
         };
 
         sym_add {
             bindings = <
-                &none  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &none
-                &none  &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR  &none
-                &none  &kp LESS_THAN  &kp LEFT_BRACKET  &kp LEFT_BRACE  &none  &none  &none  &none  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp GREATER_THAN  &none
-                &none  &none  &none  &none  &none  &none
+&none  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &none  &none  &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR  &kp RPAR  &none  &none  &kp LESS_THAN  &kp LEFT_BRACKET  &kp LEFT_BRACE  &none  &none  &none  &none  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp GREATER_THAN  &none  &none  &none  &none  &none  &none  &none
             >;
         };
-
     };
 };
 
@@ -348,6 +321,7 @@
             display-name = "QMK mouse";
         };
     };
+
     qmk_mouse_listener {
         compatible = "zmk,input-listener";
         device = <&qmk_mouse>;
