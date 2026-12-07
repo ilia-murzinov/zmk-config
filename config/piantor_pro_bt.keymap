@@ -32,7 +32,7 @@
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <300>;
-            bindings = <&vial_macro_3>, <&vial_macro_2>;
+            bindings = <&quote_pair>, <&apos_pair>;
         };
 
         hml: home_row_mod_left {
@@ -84,63 +84,63 @@
     combos {
         compatible = "zmk,combos";
 
-        vial_combo_0_0 {
+        left_esc {
             bindings = <&kp ESCAPE>;
             key-positions = <1 2>;
             layers = <0 1>;
             timeout-ms = <100>;
         };
 
-        vial_combo_1_0 {
+        tab {
             bindings = <&kp TAB>;
             key-positions = <25 26>;
             layers = <0>;
             timeout-ms = <100>;
         };
 
-        vial_combo_2_0 {
+        enter {
             bindings = <&kp RET>;
             key-positions = <19 20 21>;
             layers = <0 1>;
             timeout-ms = <100>;
         };
 
-        vial_combo_3_0 {
+        both_spaces_num {
             bindings = <&mo 8>;
             key-positions = <38 39>;
             layers = <0 1>;
             timeout-ms = <100>;
         };
 
-        vial_combo_6_0 {
+        caps_word {
             bindings = <&caps_word>;
             key-positions = <37 40>;
             layers = <0 1>;
             timeout-ms = <100>;
         };
 
-        vial_combo_7_0 {
+        mouse_layer {
             bindings = <&mo 5>;
             key-positions = <14 15 16>;
             layers = <0>;
             timeout-ms = <100>;
         };
 
-        vial_combo_8_0 {
+        backspace {
             bindings = <&kp BSPC>;
             key-positions = <21 22>;
             layers = <0 1>;
             timeout-ms = <100>;
         };
 
-        vial_combo_9_0 {
+        l_word {
             bindings = <&kp LA(LEFT)>;
             key-positions = <19 20>;
             layers = <2>;
             timeout-ms = <100>;
         };
 
-        vial_combo_10_0 {
+        r_word {
             bindings = <&kp LA(RIGHT)>;
             key-positions = <20 21>;
             layers = <2>;
@@ -155,72 +155,47 @@
     };
 
     macros {
-        vial_macro_0: vial_macro_0 {
+        paren: paren {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <0>;
             tap-ms = <0>;
             bindings = <&kp LPAR &kp RPAR &kp LEFT>;
+            label = "PAREN";
         };
 
-        vial_macro_1: vial_macro_1 {
+        backtick_pair: backtick_pair {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <0>;
             tap-ms = <0>;
             bindings = <&kp GRAVE &kp GRAVE &kp LEFT>;
+            label = "BACKTICK_PAIR";
         };
 
-        vial_macro_2: vial_macro_2 {
+        apos_pair: apos_pair {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <0>;
             tap-ms = <0>;
             bindings = <&kp SQT &kp SQT &kp LEFT>;
+            label = "APOS_PAIR";
         };
 
-        vial_macro_3: vial_macro_3 {
+        quote_pair: quote_pair {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <0>;
             tap-ms = <0>;
             bindings = <&kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
-        };
-
-        vial_macro_4: vial_macro_4 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <0>;
-            tap-ms = <0>;
-            bindings = <&kp LS(I) &kp L &kp I &kp A>;
-        };
-
-        vial_macro_5: vial_macro_5 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <0>;
-            tap-ms = <0>;
-            bindings = <&kp LS(M) &kp U &kp R &kp Z &kp I &kp N &kp O &kp V>;
-        };
-
-        vial_macro_6: vial_macro_6 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <0>;
-            tap-ms = <0>;
-            bindings = <&kp M &kp U &kp R &kp Z &kp N4 &kp N2 &kp AT &kp G &kp M &kp A &kp I &kp L &kp DOT &kp C &kp O &kp M>;
-        };
-
-        personal_email: personal_email {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp M &kp U &kp R &kp Z &kp N4 &kp N2 &kp AT &kp G &kp M &kp A &kp I &kp L &kp DOT &kp C &kp O &kp M>;
-            label = "PERSONAL_EMAIL";
+            label = "QUOTE_PAIR";
         };
 
         name: name {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
             bindings = <&kp LS(I) &kp L &kp I &kp A>;
             label = "NAME";
         };
@@ -228,8 +203,19 @@
         last_name: last_name {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
             bindings = <&kp LS(M) &kp U &kp R &kp Z &kp I &kp N &kp O &kp V>;
             label = "LAST_NAME";
+        };
+
+        personal_email: personal_email {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&kp M &kp U &kp R &kp Z &kp N4 &kp N2 &kp AT &kp G &kp M &kp A &kp I &kp L &kp DOT &kp C &kp O &kp M>;
+            label = "PERSONAL_EMAIL";
         };
 
         apos_single: apos_single {
@@ -239,19 +225,6 @@
             label = "APOS_SINGLE";
         };
 
-        apos_pair: apos_pair {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp SQT &kp SQT &kp LEFT>;
-            label = "APOS_PAIR";
-        };
-
-        quote_pair: quote_pair {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
-            label = "QUOTE_PAIR";
-        };
     };
 
     keymap {
@@ -301,7 +274,7 @@
 
         macros {
             bindings = <
-&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &vial_macro_6  &vial_macro_5  &vial_macro_4  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &personal_email  &last_name  &name  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
             >;
         };
 
