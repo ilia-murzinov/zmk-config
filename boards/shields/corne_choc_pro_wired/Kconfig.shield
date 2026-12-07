@@ -1,0 +1,5 @@
+config SHIELD_CORNE_CHOC_PRO_WIRED_LEFT
+	def_bool $(shields_list_contains,corne_choc_pro_wired_left)
+
+config SHIELD_CORNE_CHOC_PRO_WIRED_RIGHT
+	def_bool $(shields_list_contains,corne_choc_pro_wired_right)

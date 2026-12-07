@@ -1,0 +1,8 @@
+config UART_KEEBART_PIO_HALFDUPLEX
+	bool "Keebart RP2040 PIO single-wire UART"
+	default y
+	depends on DT_HAS_KEEBART_PICO_UART_PIO_HALFDUPLEX_ENABLED
+	select SERIAL_HAS_DRIVER
+	select PICOSDK_USE_PIO
+	select PICOSDK_USE_CLAIM
+	select PINCTRL

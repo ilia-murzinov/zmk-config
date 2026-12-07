@@ -1,3 +1,7 @@
 zephyr_library()
 zephyr_library_include_directories(${APPLICATION_SOURCE_DIR}/include)
 zephyr_library_sources_ifdef(CONFIG_ZMK_POINTING src/behavior_qmk_mouse.c)
+zephyr_library_sources_ifdef(CONFIG_UART_KEEBART_PIO_HALFDUPLEX zephyr/drivers/serial/uart_keebart_pio_halfduplex.c)
+zephyr_library_sources_ifdef(CONFIG_UART_KEEBART_PIO_HALFDUPLEX src/corne_bootmagic.c)
+
+zephyr_include_directories(zephyr/include)

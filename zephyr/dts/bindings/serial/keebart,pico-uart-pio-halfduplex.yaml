@@ -1,0 +1,12 @@
+description: Keebart RP2040 PIO UART with a shared half-duplex data pin
+
+compatible: "keebart,pico-uart-pio-halfduplex"
+
+include: [uart-controller.yaml, "raspberrypi,pico-pio-device.yaml"]
+
+properties:
+  current-speed:
+    required: true
+  half-duplex:
+    type: boolean
+    description: Use the shared serial wire for transmit and receive.

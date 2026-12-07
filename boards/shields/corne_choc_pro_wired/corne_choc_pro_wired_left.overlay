@@ -1,0 +1,36 @@
+#include "corne_choc_pro_wired.dtsi"
+
+/ {
+	left_row0: kscan_left_row0 {
+		compatible = "zmk,kscan-gpio-direct";
+		input-gpios = <&gpio0 22 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 23 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 26 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+	};
+	left_row1: kscan_left_row1 {
+		compatible = "zmk,kscan-gpio-direct";
+		input-gpios = <&gpio0 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 24 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 27 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+	};
+	left_row2: kscan_left_row2 {
+		compatible = "zmk,kscan-gpio-direct";
+		input-gpios = <&gpio0 17 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 25 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 28 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 9 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+	};
+	left_row3: kscan_left_row3 {
+		compatible = "zmk,kscan-gpio-direct";
+		input-gpios = <&gpio0 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>, <&gpio0 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>,
+			<&gpio0 11 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+	};
+};
+
+&kscan_composite {
+	left_row0_entry { kscan = <&left_row0>; row-offset = <0>; col-offset = <0>; };
+	left_row1_entry { kscan = <&left_row1>; row-offset = <1>; col-offset = <0>; };
+	left_row2_entry { kscan = <&left_row2>; row-offset = <2>; col-offset = <0>; };
+	left_row3_entry { kscan = <&left_row3>; row-offset = <3>; col-offset = <3>; };
+};
